@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Niebla IA</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="topbar">
+
+<button class="menu-btn">
+☰
+</button>
+
+<div class="logo-area">
+
+<div class="logo-icon">
+🌫️
+</div>
+
+<h1>Niebla IA</h1>
+
+</div>
+
+<button class="gps-btn">
+📍
+</button>
+
+</header>
+
+<!-- ========================= -->
+<!-- INICIO -->
+<!-- ========================= -->
+
+<section id="inicio" class="pantalla">
+
+<div class="hero">
+
+<div class="hero-left">
+
+<div class="robot">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+alt="Robot"
+>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="globo">
+
+<h2>
+¡Hola Santiago!
+</h2>
+
+<p id="mensaje">
+
+Analizando condiciones meteorológicas...
+
+</p>
+
+<div class="hora-niebla">
+
+Niebla probable
+
+<span id="horaNiebla">
+
+06:00 AM
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="ubicacion">
+
+📍 Estación Aráoz, Tucumán
+
+<div class="actualizado">
+
+Actualizado hace 5 minutos
+
+</div>
+
+</div>
+
+<div class="card-riesgo">
+
+<div class="riesgo-info">
+
+<h3>
+RIESGO DE NIEBLA
+</h3>
+
+<div id="estadoNiebla" class="estado">
+Calculando...
+
+<p id="descripcionRiesgo">
+Analizando...
+
+
+<p>
+</div>
+
+<div class="riesgo-circulo">
+
+<div class="circulo">
+
+<span id="riesgo">
+
+70%
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="datos">
+
+<div class="dato">
+
+🌡️
+
+<h4 id="temp">
+
+--°C
+
+</h4>
+
+<span>
+Temperatura
+</span>
+
+</div>
+
+<div class="dato">
+
+💧
+
+<h4 id="humedad">
+
+--%
+
+</h4>
+
+<span>
+Humedad
+</span>
+
+</div>
+
+<div class="dato">
+
+🌬️
+
+<h4 id="viento">
+
+-- km/h
+
+</h4>
+
+<span>
+Viento
+</span>
+
+</div>
+
+<div class="dato">
+
+👁️
+
+<h4 id="visibilidad">
+
+150 m
+
+</h4>
+
+<span>
+Visibilidad
+</span>
+
+</div>
+
+</div>
+<!-- ========================= -->
+<!-- GRAFICO -->
+<!-- ========================= -->
+
+<div class="grafico-card">
+
+<h3>
+
+📈 Probabilidad de niebla por hora
+
+</h3>
+
+<canvas id="graficoNiebla"></canvas>
+
+<div
+class="grafico-info"
+id="infoGrafico">
+
+Calculando...
+
+</div>
+
+
+</div>
+
+</div>
+
+<button
+class="abrir-chat"
+onclick="mostrar('chat')">
+
+💬 Preguntale a Niebla IA
+
+</button>
+
+</section>
+
+<!-- ========================= -->
+<!-- CHAT IA -->
+<!-- ========================= -->
+
+<section
+id="chat"
+class="pantalla oculto">
+
+<div class="chat-header">
+
+<button
+onclick="mostrar('inicio')">
+
+←
+
+</button>
+
+<div class="chat-perfil">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+<div>
+
+<h3>
+Niebla IA
+</h3>
+
+<p>
+Asistente meteorológico
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="chatMensajes"
+class="chat-mensajes">
+
+<div class="mensaje-ia">
+
+Hola Santiago 👋
+
+Puedo ayudarte con:
+
+<br><br>
+
+• Riesgo de niebla
+
+<br>
+
+• Temperatura
+
+<br>
+
+• Humedad
+
+<br>
+
+• Viento
+
+<br>
+
+• Pronóstico
+
+</div>
+
+</div>
+
+<div class="chat-input">
+
+<input
+id="pregunta"
+type="text"
+placeholder="Escribí tu pregunta...">
+
+<button
+onclick="preguntarIA()">
+
+➤
+
+</button>
+
+</div>
+
+<div class="voz-box">
+
+<button
+class="btn-microfono"
+onclick="escuchar()">
+
+🎤 Hablar
+
+</button>
+
+<div id="textoEscuchado">
+
+Esperando voz...
+
+</div>
+
+<div id="respuestaVoz">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PRONOSTICO -->
+<!-- ========================= -->
+
+<section
+id="pronostico"
+class="pantalla oculto">
+
+<h2>
+
+📅 Pronóstico
+
+</h2>
+
+<div class="pronostico-lista">
+
+<div class="pronostico-item">
+
+<div>
+
+<h3>
+
+Hoy
+
+</h3>
+
+<p id="pronosticoHoy">
+
+Cargando...
+
+</p>
+
+</div>
+
+</div>
+
+<div class="pronostico-item">
+
+<div>
+
+<h3>
+
+Mañana
+
+</h3>
+
+<p id="pronosticoManana">
+
+Cargando...
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section><!-- ========================= -->
+<!-- MAPA -->
+<!-- ========================= -->
+
+<section
+id="mapa"
+class="pantalla oculto">
+
+<h2>
+
+🗺️ Mapa
+
+</h2>
+
+<div id="mapaContainer">
+
+<iframe
+width="100%"
+height="450"
+frameborder="0"
+style="border:0;border-radius:20px;"
+src="https://www.google.com/maps?q=Estacion%20Araoz%20Tucuman&output=embed"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- AJUSTES -->
+<!-- ========================= -->
+
+<section
+id="ajustes"
+class="pantalla oculto">
+
+<h2>
+
+⚙️ Ajustes
+
+</h2>
+
+<div class="card-ajuste">
+
+<h3>
+
+Tema
+
+</h3>
+
+<button onclick="cambiarTema()">
+
+🌙 Cambiar modo oscuro
+
+</button>
+
+</div>
+
+<div class="card-ajuste">
+
+<h3>
+
+Asistente de voz
+
+</h3>
+
+<p>
+
+Activado
+
+</p>
+
+</div>
+
+<div class="card-ajuste">
+
+<h3>
+
+Versión
+
+</h3>
+
+<p>
+
+Niebla IA v1.0
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- MENU INFERIOR -->
+<!-- ========================= -->
+
+<nav class="bottom-nav">
+
+<button
+onclick="mostrar('inicio')">
+
+🏠
+
+<span>
+
+Inicio
+
+</span>
+
+</button>
+
+<button
+onclick="mostrar('pronostico')">
+
+📅
+
+<span>
+
+Pronóstico
+
+</span>
+
+</button>
+
+<button
+onclick="mostrar('mapa')">
+
+🗺️
+
+<span>
+
+Mapa
+
+</span>
+
+</button>
+
+<button
+onclick="mostrar('chat')">
+
+🤖
+
+<span>
+
+IA
+
+</span>
+
+</button>
+
+<button
+onclick="mostrar('ajustes')">
+
+⚙️
+
+<span>
+
+Ajustes
+
+</span>
+
+</button>
+
+</nav>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
